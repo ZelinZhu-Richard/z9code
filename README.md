@@ -49,6 +49,12 @@ z9code drives the CLIs you are already signed in to. It does not proxy, resell o
 - [Remote access over LAN, Tailscale or SSH](./docs/user/remote-access.md)
 - [All docs](./docs/README.md)
 
+## Credits
+
+z9code is built on [t3code](https://github.com/pingdotgg/t3code) by [T3 Tools, Inc.](https://github.com/pingdotgg) and [its contributors](https://github.com/pingdotgg/t3code/graphs/contributors). Most of the code here is theirs.
+
+This fork starts from t3code commit [`9ca304da`](https://github.com/pingdotgg/t3code/commit/9ca304da), imported as a single commit without upstream's git history. For who wrote which part of the original code, see the [t3code repository](https://github.com/pingdotgg/t3code). Changes made in z9code since the import are listed under [What is different from upstream](#what-is-different-from-upstream) and in this repository's commit history.
+
 ## License
 
 MIT. See [LICENSE](./LICENSE). Original work © 2026 T3 Tools Inc.; modifications © 2026 Zelin Zhu.
