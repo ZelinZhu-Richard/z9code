@@ -29,6 +29,7 @@ import type {
 import * as HostProcess from "@z9code/shared/HostProcess";
 import { matchesKeybindingShortcut } from "@z9code/shared/keybindings";
 import { normalizePreviewUrl } from "@z9code/shared/preview";
+import { resolveThreadSegment } from "@z9code/shared/threadSegment";
 import {
   BrowserWindow,
   ClipboardItem,
@@ -2711,6 +2712,7 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
 
   const captureScreenshot = Effect.fn("PreviewManager.captureScreenshot")(function* (
     tabId: string,
+    threadId?: string,
   ) {
     const wc = yield* requireWebContents(tabId);
     const [createdAt, millis, image] = yield* Effect.all([
@@ -2727,7 +2729,8 @@ const makeNativeOperations = Effect.fn("PreviewManager.makeOperations")(function
       ),
     ]);
     const uuid = yield* random.uuidV4();
-    const id = `browser-screenshot-${artifactSiteSlug(wc.getURL())}-${millis.toString(36)}-${uuid.slice(0, 8)}`;
+    // The bundled server purges a deleted thread's screenshots by this segment.
+    const id = `browser-screenshot.${resolveThreadSegment(threadId)}.${artifactSiteSlug(wc.getURL())}-${millis.toString(36)}-${uuid.slice(0, 8)}`;
     const artifactPath = path.join(resolvedArtifactDirectory, `${id}.png`);
     const data = image.toPNG();
     yield* fileSystem.makeDirectory(resolvedArtifactDirectory, { recursive: true }).pipe(
@@ -4024,6 +4027,7 @@ export class PreviewManager extends Context.Service<
     readonly cancelPickElement: (tabId: string) => Effect.Effect<void, PreviewManagerError>;
     readonly captureScreenshot: (
       tabId: string,
+      threadId?: string,
     ) => Effect.Effect<DesktopPreviewScreenshotArtifact, PreviewManagerError>;
     readonly revealArtifact: (path: string) => Effect.Effect<void, PreviewManagerError>;
     readonly copyArtifactToClipboard: (path: string) => Effect.Effect<void, PreviewManagerError>;

@@ -23,11 +23,11 @@ import {
   type PreviewTabId,
 } from "@z9code/contracts";
 
+import { toSafeThreadAttachmentSegment } from "@z9code/shared/threadSegment";
 import {
   parseAttachmentUuid,
   parseAttachmentFileExtension,
   PENDING_ATTACHMENT_THREAD_SEGMENT,
-  toSafeThreadAttachmentSegment,
 } from "../../../attachmentStore.ts";
 import { resolveAttachmentRelativePath } from "../../../attachmentPaths.ts";
 import * as ServerConfig from "../../../config.ts";

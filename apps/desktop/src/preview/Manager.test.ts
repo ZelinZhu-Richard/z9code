@@ -9,6 +9,7 @@ import type {
 } from "@z9code/contracts";
 import * as HostProcess from "@z9code/shared/HostProcess";
 import { parseKeybindingShortcut } from "@z9code/shared/keybindings";
+import { resolveThreadSegment } from "@z9code/shared/threadSegment";
 import { app, shell } from "electron";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
@@ -2031,12 +2032,42 @@ describe("PreviewManager", () => {
         expect(first.createdAt).toBe(second.createdAt);
         expect(first.id).not.toBe(second.id);
         expect(first.path).not.toBe(second.path);
-        expect(first.id).toMatch(/^browser-screenshot-example-com-[a-z0-9]+-[0-9a-f]{8}$/);
-        expect(second.id).toMatch(/^browser-screenshot-example-com-[a-z0-9]+-[0-9a-f]{8}$/);
+        expect(first.id).toMatch(
+          /^browser-screenshot\._global\.example-com-[a-z0-9]+-[0-9a-f]{8}$/,
+        );
+        expect(second.id).toMatch(
+          /^browser-screenshot\._global\.example-com-[a-z0-9]+-[0-9a-f]{8}$/,
+        );
         expect(writeFile.mock.calls).toEqual([
           [first.path, firstPng],
           [second.path, secondPng],
         ]);
+      }),
+    ),
+  );
+
+  effectIt.effect("names a screenshot by the thread it was taken for", () =>
+    withManager((manager) =>
+      Effect.gen(function* () {
+        const png = Buffer.from("thread-preview-png");
+        fromId.mockReturnValue(
+          makeTestPreviewWebContents(
+            vi.fn(async () => ({
+              toPNG: () => png,
+              toJPEG: () => png,
+              getSize: () => ({ width: 1280, height: 720 }),
+            })),
+          ),
+        );
+        yield* manager.createTab("tab_1");
+        yield* manager.registerWebview("tab_1", 42);
+        const shot = yield* manager.captureScreenshot("tab_1", "thread:Shot");
+
+        // Thread purge finds a deleted thread's screenshots by this segment.
+        expect(shot.id).toMatch(
+          new RegExp(`^browser-screenshot\\.${resolveThreadSegment("thread:Shot")}\\.example-com-`),
+        );
+        expect(shot.path).toBe(`/tmp/t3/dev/browser-artifacts/${shot.id}.png`);
       }),
     ),
   );
