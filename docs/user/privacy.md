@@ -49,7 +49,9 @@ builds have none. The mobile app does not check for over-the-air updates.
   holds threads the current database lacks, it stays until the next start or `z9 doctor`.
   A file you attach keeps its uploaded original for up to a day, so a retried send can still
   use it.
-  Not yet covered: browser screenshots saved by earlier versions.
+  Not yet covered: browser screenshots saved by earlier versions, browser recordings saved by
+  the desktop app, and desktop screenshots taken while connected to another computer's server or
+  a WSL server. These stay on this computer until browser-artifact cleanup removes them.
 - Agent feedback reports, if enabled, are stored locally and never sent anywhere.
 - The resource monitor samples only z9code's own process tree, redacts secrets from command
   lines, and can be turned off with `Z9CODE_RESOURCE_MONITOR_DISABLED=1`.

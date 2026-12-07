@@ -959,6 +959,11 @@ export const DesktopPreviewTabInputSchema = Schema.Struct({
   tabId: DesktopPreviewTabIdSchema,
 });
 
+export const DesktopPreviewScreenshotInputSchema = Schema.Struct({
+  tabId: DesktopPreviewTabIdSchema,
+  threadId: Schema.optional(Schema.String),
+});
+
 /** Apply zoom and color scheme at creation to avoid flashing browser defaults. */
 export const DesktopPreviewCreateTabInputSchema = Schema.Struct({
   tabId: DesktopPreviewTabIdSchema,
@@ -1390,8 +1395,10 @@ export interface DesktopPreviewBridge {
     voice?: DesktopPreviewAnnotationVoiceConfig,
   ) => Promise<PreviewAnnotationSubmissionResult | null>;
   cancelPickElement: (tabId: string) => Promise<void>;
+  /** `threadId` names the file so deleting that thread removes it. */
   captureScreenshot: (
     tabId: string,
+    threadId?: string,
   ) => Promise<DesktopPreviewScreenshotArtifact | PreviewCaptureFailureEncoded>;
   revealArtifact: (path: string) => Promise<void>;
   copyArtifactToClipboard: (path: string) => Promise<void>;

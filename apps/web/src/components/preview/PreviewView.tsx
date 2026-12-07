@@ -683,7 +683,7 @@ export function PreviewView({
       });
       return;
     }
-    void bridge.captureScreenshot(runtimeTabId).then(
+    void bridge.captureScreenshot(runtimeTabId, threadRef.threadId).then(
       (artifact) => {
         const revealAction = {
           children: revealInFileExplorerLabel(navigator.platform, messages),

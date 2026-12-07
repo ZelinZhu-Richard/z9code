@@ -13,7 +13,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import { ServerConfig } from "../config.ts";
 import * as DatabaseMaintenance from "../persistence/DatabaseMaintenance.ts";
-import { resolveThreadSegment } from "../provider/EventNdjsonLogger.ts";
+import { resolveThreadSegment } from "@z9code/shared/threadSegment";
 import { StorageCleanup } from "../storageCleanup.ts";
 
 const SWEEP_INTERVAL = Duration.seconds(15);

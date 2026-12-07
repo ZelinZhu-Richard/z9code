@@ -21,6 +21,7 @@ import {
   DesktopPreviewClearDataInputSchema,
   DesktopPreviewImportCookiesInputSchema,
   DesktopPreviewCreateTabInputSchema,
+  DesktopPreviewScreenshotInputSchema,
   DesktopPreviewTabInputSchema,
   DesktopPreviewTunnelAccessResolutionInputSchema,
   DesktopPortForwardInputSchema,
@@ -503,12 +504,12 @@ const setAnnotationSendEnabled = DesktopIpc.makeIpcMethod({
 
 export const captureScreenshot = DesktopIpc.makeIpcMethod({
   channel: IpcChannels.PREVIEW_CAPTURE_SCREENSHOT_CHANNEL,
-  payload: DesktopPreviewTabInputSchema,
+  payload: DesktopPreviewScreenshotInputSchema,
   result: Schema.Union([DesktopPreviewScreenshotArtifactSchema, PreviewCaptureFailure]),
-  handler: Effect.fn("desktop.ipc.preview.captureScreenshot")(function* ({ tabId }) {
+  handler: Effect.fn("desktop.ipc.preview.captureScreenshot")(function* ({ tabId, threadId }) {
     const manager = yield* PreviewManager.PreviewManager;
     return yield* manager
-      .captureScreenshot(tabId)
+      .captureScreenshot(tabId, threadId)
       .pipe(Effect.catch((error) => Effect.succeed(normalizeCaptureFailure(error, "screenshot"))));
   }),
 });

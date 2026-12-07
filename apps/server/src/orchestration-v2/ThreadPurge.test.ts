@@ -26,7 +26,7 @@ import * as Stream from "effect/Stream";
 import { ServerConfig, layerTest as layerServerConfig } from "../config.ts";
 import * as DatabaseMaintenance from "../persistence/DatabaseMaintenance.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { resolveThreadSegment } from "../provider/EventNdjsonLogger.ts";
+import { resolveThreadSegment } from "@z9code/shared/threadSegment";
 import { type DeletedThreadCleanup, StorageCleanup } from "../storageCleanup.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
